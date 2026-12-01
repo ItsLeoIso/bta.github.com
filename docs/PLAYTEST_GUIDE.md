@@ -54,20 +54,22 @@ In Arcade, a match ends when either fighter wins two rounds. Enter rematches aft
 
 Use Training first, then play at least one Arcade set. Record the browser, operating system, screen size, and whether the issue is repeatable.
 
-- [ ] Title screen and menu buttons work with mouse and keyboard.
-- [ ] Arcade starts; both fighters stay visible and the camera scrolls at stage edges.
-- [ ] A/D movement, jump, crouch, ground dash, and air dash feel responsive.
-- [ ] Light / Medium / Heavy hit levels behave as described.
-- [ ] Stand guard, crouch guard, chip damage, guard meter, and guard break work.
-- [ ] Grounded Energy Shot always travels forward; airborne Energy Shot always travels diagonal down-forward; QCF+L Arc Lance launches forward.
-- [ ] Light / Medium hit confirms, Medium launcher, air follow-ups, and juggle limit behave correctly.
-- [ ] Training dummy is passive, can be launched, lands, can be hit by Heavy after landing, and can be reset.
-- [ ] Pause / resume, restart, exit-to-menu, round transition, KO, timeout, and rematch work.
-- [ ] Options toggle overlays without breaking the match.
-- [ ] Hits, blocks, and guard breaks show distinct brief impact effects; world shake stays restrained and the HUD remains steady.
-- [ ] No console errors, stuck keys, severe slowdown, or unreadable HUD / menu text.
+- [x] Title screen and menu buttons work with mouse and keyboard.
+- [x] Arcade starts; both fighters stay visible and the camera scrolls at stage edges.
+- [x] A/D movement, jump, crouch, ground dash, and air dash feel responsive.
+- [x] Light / Medium / Heavy hit levels behave as described.
+- [x] Stand guard, crouch guard, chip damage, guard meter, and guard break work.
+- [x] Grounded Energy Shot always travels forward; airborne Energy Shot always travels diagonal down-forward; QCF+L Arc Lance launches forward.
+- [x] Light / Medium hit confirms, Medium launcher, air follow-ups, and juggle limit behave correctly.
+- [x] Training dummy is passive, can be launched, lands, can be hit by Heavy after landing, and can be reset.
+- [x] Pause / resume, restart, exit-to-menu, round transition, KO, timeout, and rematch work.
+- [x] Options toggle overlays without breaking the match.
+- [x] Hits, blocks, and guard breaks show distinct brief impact effects; world shake stays restrained and the HUD remains steady.
+- [x] No console errors, stuck keys, severe slowdown, or unreadable HUD / menu text.
 
 The CI Chromium smoke suite automatically checks the basic title/menu, Online notice, Arcade pause / exit, Training reset, and narrow viewport flows. It does not validate combat feel, visual quality, or every browser.
+
+Owner reported on 2026-12-01 that every checklist item above was tested (Online mode excluded). Sound effects were added afterwards and still need a listen-through: hits, blocks and guard breaks should sound distinct, and M mutes / unmutes.
 
 This is a human test checklist, not a claim that every browser scenario or gameplay interaction has already been verified.
 

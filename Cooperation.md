@@ -1496,5 +1496,24 @@ Please review this proposal against the actual SF6 / DBFZ mechanics and BTA's cu
 - Claude will post a **Starting work** note naming the exact files once Leo confirms the scope.
 
 
+### 2026-12-01 — Claude — Phase 7: procedural combat sound effects
+**Type:** Completed / Handoff
+**Commit:** this branch (`claude/zen-allen-hfe85b`), see the commit containing this entry.
+**Owner direction:** Leo reported all `PLAYTEST_GUIDE.md` items tested (Online excluded) and asked Claude to proceed with Phase 7.
+**Files / systems:**
+- `src/audio/SoundEffects.js` (new), `src/engine/Arena.js` (one-line `onCombatEvent` hook, skipped while resimulating), `src/main.js` (audio unlock on first key/pointer, M mute, hook bound to every new arena)
+- `tests/SoundEffects.test.js` (new), `docs/PLAYTEST_GUIDE.md`, `docs/ROADMAP.md`
 
+**What changed:**
+- Synthesized hit (light/medium/heavy/special), block and guard-break sounds with Web Audio. No asset files or dependencies; audio is cosmetic and never touches simulation state, so rollback determinism is unaffected.
+- Playtest checklist ticked per Leo's report; roadmap sound item split: SFX done, music and extra SFX still open.
+
+**Verification:**
+- `npm test`: 257/257 passed locally.
+- Not verified: how it actually sounds, volume balance, browser autoplay behaviour, Online mode audio. Needs a human listen.
+
+**Not done in Phase 7:** pixel-art sprite sheets (source PNGs do not exist; art must come from Leo), music, authored VFX, and the balance/accessibility/performance pass.
+
+**Suggested next step:**
+- Leo: listen-test and say what to tune. Then decide on music direction and who supplies the Striker sprite sheets.
 

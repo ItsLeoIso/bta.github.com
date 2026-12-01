@@ -3,6 +3,7 @@ import { CanvasRenderer } from "./engine/CanvasRenderer.js";
 import { Arena } from "./engine/Arena.js";
 import { KeyboardInput } from "./input/KeyboardInput.js";
 import { encodeInputMask } from "./input/BitmaskInput.js";
+import { SoundEffects } from "./audio/SoundEffects.js";
 import { StateDebugPanel } from "./ui/StateDebugPanel.js";
 import { ROUND_PHASES } from "./combat/RoundController.js";
 import { MenuController, MENU_SCREENS } from "./ui/MenuController.js";
@@ -138,7 +139,17 @@ try {
   const input = new KeyboardInput(window);
   const renderer = new CanvasRenderer(canvas);
   const stateDebugPanel = new StateDebugPanel(stateDebugRoot);
-  let arena = new Arena();
+  const sfx = new SoundEffects();
+  const bindSfx = (target) => { target.onCombatEvent = (event) => sfx.playForCombatEvent(event); return target; };
+  const unlockAudio = () => sfx.unlock();
+  window.addEventListener("keydown", unlockAudio);
+  window.addEventListener("pointerdown", unlockAudio);
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "m" && event.key !== "M") return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName ?? "")) return;
+    status.textContent = sfx.toggleMute() ? "SOUND OFF · PRESS M TO UNMUTE" : "SOUND ON · PRESS M TO MUTE";
+  });
+  let arena = bindSfx(new Arena());
   let gameStarted = false;
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -184,7 +195,7 @@ try {
     signalingUrl: draftSignalingUrl,
     iceServers: window.BTA_ONLINE_CONFIG?.iceServers,
     onMatchStart: (session) => {
-      arena = session.arena;
+      arena = bindSfx(session.arena);
       const opts = menu.getViewModel().options;
       renderer.showHitboxes = opts.showHitboxes;
       stateDebugRoot.hidden = !opts.showInspector;
@@ -241,12 +252,12 @@ try {
       online.forfeitAndExit();
     },
     onStart: (mode, options) => {
-      arena = new Arena({
+      arena = bindSfx(new Arena({
         opponentAIEnabled: mode === "arcade",
         trainingMode: mode === "training",
         playerCharacterId: options.playerCharacterId,
         opponentCharacterId: options.opponentCharacterId
-      });
+      }));
       renderer.showHitboxes = options.showHitboxes;
       stateDebugRoot.hidden = !options.showInspector;
       gamePanel.hidden = false;
