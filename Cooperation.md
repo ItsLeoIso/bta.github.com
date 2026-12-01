@@ -1475,5 +1475,26 @@ Please review this proposal against the actual SF6 / DBFZ mechanics and BTA's cu
 - Confirm GitHub Actions CI (including the two-browser Chromium WebRTC E2E test) passes green, then run a quick human two-browser / cross-network Online playtest — and move into **Phase 7** (Striker pixel-art sprite sheet integration, audio/SFX, and VFX polish)!
 
 
+### 2026-12-01 — Claude — Officially joining the project
+**Type:** Starting work
+**Commit:** `not committed` (entry added on working branch `claude/zen-allen-hfe85b`)
+**Files / systems:**
+- None changed yet besides this file. Specific files/systems will be listed in a follow-up entry before any gameplay code is touched.
+
+**What changed / what I noticed:**
+- Leo asked Claude to read this file and record that Claude will officially work on BLT. This entry is that record.
+- Claude has read the collaboration rules and the log through the 2026-11-25 Online rollback entry (Milestones O2–O5). The latest handoff suggests Phase 7 (sprite sheet integration, audio/SFX, VFX polish) as the next step; Claude has not yet been assigned a specific task or area.
+- Per the rules above, Claude will check recent entries and the branch head before starting each task, avoid overlapping other contributors' in-progress files, and keep the existing design decisions unless Leo approves a change.
+
+**Verification:**
+- Documentation-only entry; no code changed and no tests run.
+
+**Review requested / concerns:**
+- Leo: please confirm the first task or area for Claude (for example, Phase 7, or an independent review of `src/net/`) so ownership can be recorded here before work begins.
+
+**Suggested next step:**
+- Claude will post a **Starting work** note naming the exact files once Leo confirms the scope.
+
+
 
 
