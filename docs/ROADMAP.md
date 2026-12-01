@@ -70,6 +70,7 @@
 - [ ] Add music and additional sound effects (projectile launch, round end, menu).
 - [x] First procedural combat-feedback pass: hit / block / guard-break sparks, expanding impact rings, and restrained screen shake.
 - [x] Movement VFX pass: landing dust and ground / air dash streaks (cosmetic, deterministic).
+- [x] Training Room stage (teal padded room, tiled floor, lit ceiling) used automatically in Training mode.
 - [ ] Expand character- and stage-specific visual effects, impact animation, and authored VFX.
 - [ ] Balance, accessibility, performance, and browser compatibility pass.
 

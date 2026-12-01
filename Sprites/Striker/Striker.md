@@ -142,3 +142,8 @@ After approval, generate one animation sheet at a time, using the accepted refer
 - [ ] Browser regression coverage added for sprite loading and fallback rendering.
 
 **Important:** Until source PNGs are present and verified, keep Striker's current in-game placeholder renderer active. Do not point the runtime atlas at guessed filenames or unverified assets.
+
+## 3D reference model (not a runtime asset)
+
+`Sprites/Striker/striker-3d.html` is a procedural three.js model of Striker (opens in a browser; loads three.js r128 from cdnjs). It has every gameplay pose, a Training Room backdrop, and an **Export pose strip (PNG)** button that downloads a transparent side-view strip. Use it as a design / pose reference for the pixel-art brief above. It does not satisfy the delivery contract: the exported strip is not a runtime atlas, and the runtime atlas must stay unconnected until real sprite sheets are verified.
+

@@ -1537,3 +1537,21 @@ Please review this proposal against the actual SF6 / DBFZ mechanics and BTA's cu
 **Suggested next step:**
 - Leo: look at the dust/streaks and say if they are too strong or too faint. Then pick: accessibility pass (e.g. a reduce-screen-shake option), performance profiling, or something else.
 
+
+### 2026-12-01 — Claude — Training Room stage and Striker 3D model v2
+**Type:** Completed / Handoff
+**Commit:** this branch (`claude/zen-allen-hfe85b`), see the commit containing this entry.
+**Owner direction:** Leo uploaded `striker-3d.html` (a Striker 3D model) and a Tekken-style empty training-room reference, asked for model upgrades and a stage like that room. Claude did not author the uploaded file in this session; it was treated as the starting point.
+**Files / systems:** `src/engine/CanvasRenderer.js` (`drawTrainingRoom`, chosen when `arena.trainingMode`), `tests/TrainingRoomStage.test.js`, `Sprites/Striker/striker-3d.html` (new in repo), `Sprites/Striker/Striker.md`, `docs/ROADMAP.md`.
+
+**What changed:**
+- Training mode now renders a teal padded-wall room: panel seams and rivets, centre pillar, amber baseboard, perspective tiled floor, dim ceiling light panels (kept dim so the HUD stays readable). Arcade and Online still use the neon city. Render-only; no simulation or snapshot change.
+- Striker model v2: soft shadows, belt buckle, elbow and knee pads, fringe hair with sway, new poses (`air-dash`, `fall`, `guard-break`, `wake-up`), a Training Room backdrop toggle, and an Export pose strip (PNG) button. The model file is a reference tool and is not wired into the game.
+
+**Verification:**
+- `npm test`: 261/261 passed. Headless Chromium: Training mode screenshot reviewed (two fixes made after first look: HUD washed out by a bright ceiling, black floor corner). Model page loaded with a locally installed three r128 (cdnjs is blocked in this sandbox), no console errors; idle, heavy + Training Room and the exported strip were viewed.
+- Not verified: Arcade and Online stage unchanged by inspection only; model not checked in other browsers; exported strip is small/rough and only a reference.
+
+**Suggested next step:**
+- Leo: look at Training mode and the model page and say what to change (colours, floor brightness, pillar, more detail). Pixel-art sprite sheets still need art per `Striker.md`.
+

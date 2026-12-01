@@ -41,7 +41,8 @@ export class CanvasRenderer {
       ((arena.cameraX ?? 0) - (arena.previousCameraX ?? arena.cameraX ?? 0)) * alpha;
     const shake = arena.combatEffects?.getShakeOffset?.() ?? { x: 0, y: 0 };
     ctx.save(); ctx.translate(shake.x, shake.y); ctx.translate(-cameraX, 0);
-    this.drawBackdrop(ctx, arena);
+    if (arena.trainingMode) this.drawTrainingRoom(ctx, arena);
+    else this.drawBackdrop(ctx, arena);
     this.drawFighter(ctx, arena.player, COLORS.player, alpha);
     this.drawFighter(ctx, arena.opponent, COLORS.opponent, alpha);
     this.drawProjectiles(ctx, arena);
@@ -192,6 +193,128 @@ export class CanvasRenderer {
     ctx.fillStyle="rgba(199,144,219,.55)";
     ctx.fillRect(0,horizon,8,arena.height-horizon);
     ctx.fillRect(worldWidth-8,horizon,8,arena.height-horizon);
+  }
+  /**
+   * Training stage: an empty teal padded room with a lit ceiling and a tiled
+   * floor. Cosmetic only, deterministic, drawn in world space like the city.
+   */
+  drawTrainingRoom(ctx, arena) {
+    const worldWidth = arena.worldWidth ?? arena.width;
+    const horizon = arena.floorY;
+    const height = arena.height;
+    const ceilingH = 62;
+    const noise = (a, b) => ((Math.imul(a * 73856093 ^ b * 19349663, 2654435761) >>> 0) % 1000) / 1000;
+
+    // Back wall: padded teal panels with seams and rivets.
+    const wall = ctx.createLinearGradient(0, ceilingH, 0, horizon);
+    wall.addColorStop(0, "#0f5f78");
+    wall.addColorStop(1, "#1a86a6");
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, ceilingH, worldWidth, horizon - ceilingH);
+    const panel = 48;
+    for (let row = 0, y = ceilingH; y < horizon; row += 1, y += panel) {
+      for (let col = 0; col * panel < worldWidth; col += 1) {
+        const x = col * panel;
+        const shade = noise(col, row);
+        ctx.fillStyle = `rgba(${shade > 0.5 ? "120,220,240" : "0,30,50"},${0.05 + shade * 0.08})`;
+        ctx.fillRect(x + 2, y + 2, panel - 4, Math.min(panel, horizon - y) - 4);
+        ctx.fillStyle = "rgba(2,22,36,.85)";
+        ctx.fillRect(x, y, panel, 2);
+        ctx.fillRect(x, y, 2, panel);
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // Soft sheen so the padding reads as glossy rather than flat.
+    const sheen = ctx.createLinearGradient(0, 0, worldWidth, 0);
+    sheen.addColorStop(0, "rgba(255,255,255,0)");
+    sheen.addColorStop(0.5, "rgba(190,240,255,.10)");
+    sheen.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, ceilingH, worldWidth, horizon - ceilingH);
+
+    // Centre pillar, like the dividing column in the reference room.
+    const pillarW = 44;
+    ctx.fillStyle = "#3d4a52";
+    ctx.fillRect(worldWidth / 2 - pillarW / 2, ceilingH, pillarW, horizon - ceilingH);
+    ctx.fillStyle = "rgba(255,255,255,.10)";
+    ctx.fillRect(worldWidth / 2 - pillarW / 2, ceilingH, 4, horizon - ceilingH);
+    ctx.fillStyle = "rgba(0,0,0,.35)";
+    ctx.fillRect(worldWidth / 2 + pillarW / 2 - 5, ceilingH, 5, horizon - ceilingH);
+
+    // Ceiling: grid of bright light panels.
+    // Kept dim so the screen-space HUD stays readable on top of it.
+    ctx.fillStyle = "#2a4654";
+    ctx.fillRect(0, 0, worldWidth, ceilingH);
+    ctx.fillStyle = "rgba(190,230,245,.22)";
+    for (let x = 0; x < worldWidth; x += 96) ctx.fillRect(x + 6, 6, 84, ceilingH - 16);
+    ctx.fillStyle = "#14202a";
+    for (let x = 0; x < worldWidth; x += 96) ctx.fillRect(x, 0, 4, ceilingH);
+    for (let y = 18; y < ceilingH; y += 22) ctx.fillRect(0, y, worldWidth, 3);
+    ctx.fillStyle = "#1b2630";
+    ctx.fillRect(0, ceilingH - 4, worldWidth, 4);
+    const glow = ctx.createLinearGradient(0, ceilingH, 0, ceilingH + 70);
+    glow.addColorStop(0, "rgba(220,250,255,.28)");
+    glow.addColorStop(1, "rgba(220,250,255,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, ceilingH, worldWidth, 70);
+
+    // Floor: perspective tiles converging on a vanishing point behind the wall.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, horizon, worldWidth, height - horizon);
+    ctx.clip();
+    const vx = worldWidth / 2;
+    const vy = horizon - 260;
+    const scaleAt = (y) => (y - vy) / (height - vy);
+    const colW = 80;
+    const rows = 7;
+    const rowY = (r) => horizon + (height - horizon) * Math.pow(r / rows, 1.6);
+    const span = Math.ceil(vx / colW) + 3;
+    for (let r = 0; r < rows; r += 1) {
+      const y0 = rowY(r), y1 = rowY(r + 1);
+      for (let c = -span; c < span; c += 1) {
+        const xb = vx + c * colW;
+        const xb2 = xb + colW;
+        const x0 = vx + (xb - vx) * scaleAt(y0), x0b = vx + (xb2 - vx) * scaleAt(y0);
+        const x1 = vx + (xb - vx) * scaleAt(y1), x1b = vx + (xb2 - vx) * scaleAt(y1);
+        const light = (c + r) & 1;
+        const v = noise(c + 40, r) * 14;
+        const haze = 1 - r / rows;
+        ctx.fillStyle = light
+          ? `rgb(${190 + v - haze * 40},${205 + v - haze * 30},${218 + v - haze * 10})`
+          : `rgb(${150 + v - haze * 40},${176 + v - haze * 30},${200 + v - haze * 10})`;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0); ctx.lineTo(x0b, y0); ctx.lineTo(x1b, y1); ctx.lineTo(x1, y1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(30,50,70,.55)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+    // Brushed-metal centre seam.
+    ctx.strokeStyle = "rgba(235,245,250,.7)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(vx, horizon);
+    ctx.lineTo(vx, height);
+    ctx.stroke();
+    ctx.restore();
+
+    // Amber baseboard where wall meets floor.
+    ctx.save();
+    ctx.shadowColor = "#f0b020";
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = "#e0a31c";
+    ctx.fillRect(0, horizon - 3, worldWidth, 4);
+    ctx.restore();
+
+    // Stage edges stay visible as gameplay landmarks.
+    ctx.fillStyle = "rgba(10,30,45,.85)";
+    ctx.fillRect(0, 0, 4, height);
+    ctx.fillRect(worldWidth - 4, 0, 4, height);
   }
   drawFighter(ctx, fighter, color, alpha) {
     const x = fighter.previousX + (fighter.x-fighter.previousX)*alpha;
