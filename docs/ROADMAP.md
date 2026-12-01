@@ -69,6 +69,7 @@
 - [x] Procedural combat sound effects (Web Audio, no asset files; M toggles mute).
 - [ ] Add music and additional sound effects (projectile launch, round end, menu).
 - [x] First procedural combat-feedback pass: hit / block / guard-break sparks, expanding impact rings, and restrained screen shake.
+- [x] Movement VFX pass: landing dust and ground / air dash streaks (cosmetic, deterministic).
 - [ ] Expand character- and stage-specific visual effects, impact animation, and authored VFX.
 - [ ] Balance, accessibility, performance, and browser compatibility pass.
 

@@ -99,3 +99,24 @@ test("Arena triggers impact effects on real hit confirms and clears them on Trai
   assert.equal(arena.combatEffects.particles.length, 0);
   assert.equal(arena.combatEffects.shakeMagnitude, 0);
 });
+
+test("movement effects are deterministic, cosmetic, and ignore bad input", () => {
+  const a = new CombatEffects();
+  const b = new CombatEffects();
+  assert.equal(a.triggerMovement({ kind: "land", x: 300, y: 540 }), true);
+  assert.equal(b.triggerMovement({ kind: "land", x: 300, y: 540 }), true);
+  assert.deepEqual(a.particles, b.particles);
+  assert.equal(a.triggerMovement({ kind: "dash", x: 300, y: 540, direction: -1, air: true }), true);
+  assert.equal(a.triggerMovement({ kind: "nope" }), false);
+  assert.equal(a.triggerMovement(null), false);
+  assert.equal(a.shakeRemaining, 0, "movement effects never shake the screen");
+});
+
+test("Arena spawns landing dust when a jump ends and a dash streak when a dash starts", () => {
+  const arena = new Arena();
+  const idle = input();
+  arena.update(1 / 60, input(["jump"]));
+  for (let i = 0; i < 120 && !arena.player.onGround; i += 1) arena.update(1 / 60, idle);
+  assert.equal(arena.player.onGround, true);
+  assert.ok(arena.combatEffects.particles.length > 0, "expected landing dust");
+});

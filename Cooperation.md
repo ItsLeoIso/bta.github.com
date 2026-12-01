@@ -1517,3 +1517,23 @@ Please review this proposal against the actual SF6 / DBFZ mechanics and BTA's cu
 **Suggested next step:**
 - Leo: listen-test and say what to tune. Then decide on music direction and who supplies the Striker sprite sheets.
 
+
+### 2026-12-01 — Claude — Phase 7: movement VFX (landing dust, dash streaks)
+**Type:** Completed / Handoff
+**Commit:** this branch (`claude/zen-allen-hfe85b`), see the commit containing this entry.
+**Owner direction:** Leo said to skip audio for now and continue Phase 7.
+**Files / systems:** `src/effects/CombatEffects.js` (`triggerMovement`), `src/engine/Arena.js` (detects landing / dash start, skipped while resimulating), `tests/CombatEffects.test.js`, `docs/ROADMAP.md`.
+
+**What changed:**
+- Landing dust when a fighter lands; streaks behind a ground or air dash (air dash tinted purple). Same particle pool and renderer, so no renderer change. No screen shake; purely cosmetic and deterministic.
+- Audio entry above is shipped but unreviewed by ear; Leo deferred it.
+
+**Verification:**
+- `npm test`: 259/259 passed. Headless Chromium Arcade run with jumps and dashes: no console or page errors.
+- Not verified: how the effects look in motion (only error-checked, screenshot not reviewed); please eyeball in the browser.
+
+**Still open in Phase 7:** sprite sheets (need art from Leo), music, authored/character-specific VFX, balance/accessibility/performance pass.
+
+**Suggested next step:**
+- Leo: look at the dust/streaks and say if they are too strong or too faint. Then pick: accessibility pass (e.g. a reduce-screen-shake option), performance profiling, or something else.
+

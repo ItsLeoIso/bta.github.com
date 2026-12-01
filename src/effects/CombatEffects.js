@@ -74,6 +74,42 @@ export class CombatEffects {
     return true;
   }
 
+  /** Landing dust and dash streaks. Cosmetic only; uses the same particle pool. */
+  triggerMovement(event) {
+    if (!event || (event.kind !== "land" && event.kind !== "dash")) return false;
+    const x = Number.isFinite(event.x) ? event.x : 0;
+    const y = Number.isFinite(event.y) ? event.y : 0;
+    this.sequence += 1;
+    let seed = (Math.imul(this.sequence, 0x9e3779b1) + 0x85ebca6b) >>> 0;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const land = event.kind === "land";
+    const count = land ? 6 : 5;
+    const life = land ? 0.22 : 0.16;
+    const color = land ? "#b9aac9" : event.air ? "#d9a0ff" : "#e8f7ff";
+    const dir = event.direction >= 0 ? 1 : -1;
+    for (let i = 0; i < count; i += 1) {
+      const side = land ? (i % 2 === 0 ? -1 : 1) : -dir;
+      const speed = land ? 40 + random() * 70 : 90 + random() * 110;
+      this.particles.push({
+        kind: "spark",
+        x: x + (land ? 0 : -dir * random() * 20),
+        y: land ? y - 2 : y - 20 - random() * 70,
+        vx: side * speed,
+        vy: land ? -(10 + random() * 30) : 0,
+        gravity: land ? 25 : 0,
+        size: land ? 2.5 + random() * 2 : 1.5 + random() * 1.5,
+        life: life * (0.75 + random() * 0.4),
+        maxLife: life,
+        color
+      });
+    }
+    this.particles = this.particles.slice(-96);
+    return true;
+  }
+
   getContactPoint(event) {
     if (Number.isFinite(event.projectile?.x) && Number.isFinite(event.projectile?.y)) {
       return { x: event.projectile.x, y: event.projectile.y };

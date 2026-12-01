@@ -392,6 +392,7 @@ export class Arena {
     player.facing=player.x<=this.opponent.x ? 1 : -1;
     this.opponent.facing=-player.facing;
     this.inputFrame+=1;
+    const movementBefore=[player,this.opponent].map(f=>({onGround:Boolean(f.onGround),dashType:f.dashType??null}));
 
     this.processFighterStep({
       fighter: player,
@@ -434,6 +435,14 @@ export class Arena {
     resolvePushboxes(player,this.opponent,{minX:this.stageMargin,maxX:this.worldWidth-this.stageMargin});
     player.facing=player.x<=this.opponent.x ? 1 : -1;
     this.opponent.facing=-player.facing;
+
+    if (!isResimulating) {
+      [player,this.opponent].forEach((f,i)=>{
+        const before=movementBefore[i];
+        if (!before.onGround && f.onGround) this.combatEffects.triggerMovement({kind:"land",x:f.x,y:f.y,facing:f.facing});
+        if (!before.dashType && f.dashType) this.combatEffects.triggerMovement({kind:"dash",x:f.x,y:f.y,facing:f.facing,air:!f.onGround,direction:Math.sign(f.dashVelocity)||f.facing});
+      });
+    }
 
     // Resolve after movement and pushboxes so both boxes use final frame positions.
     const combatEvents=[
