@@ -551,6 +551,7 @@ export class Arena {
     event.outcome=event.resolution?.outcome ?? event.type;
     if (!isResimulating) {
       this.combatEffects.trigger(event);
+      this.onCombatEvent?.(event);
       this.lastHit={
         moveName:event.moveName,
         hitLevel:event.hitLevel,

@@ -66,7 +66,8 @@
 - [x] Add a fixed-step animation clip controller and optional sprite-atlas Canvas rendering path.
 - [x] Add registry-driven character select for Arcade / Training, including matchup preview, profile stats, keyboard and pointer controls, and selected IDs passed into Arena.
 - [ ] Replace placeholders with original pixel-art sprite sheets and authored animation frames.
-- [ ] Add sound effects and music.
+- [x] Procedural combat sound effects (Web Audio, no asset files; M toggles mute).
+- [ ] Add music and additional sound effects (projectile launch, round end, menu).
 - [x] First procedural combat-feedback pass: hit / block / guard-break sparks, expanding impact rings, and restrained screen shake.
 - [ ] Expand character- and stage-specific visual effects, impact animation, and authored VFX.
 - [ ] Balance, accessibility, performance, and browser compatibility pass.
