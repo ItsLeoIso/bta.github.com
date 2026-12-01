@@ -1,0 +1,15 @@
+{
+  "image": "striker-atlas.png",
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "columns": 8,
+  "rows": 7,
+  "frames": 54,
+  "readingOrder": "left-to-right, top-to-bottom",
+  "facing": "right",
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "note": "Rendered from Sprites/Striker/striker-3d.html by tools/render-striker-atlas.cjs. Frame indices match DEFAULT_ANIMATIONS."
+}

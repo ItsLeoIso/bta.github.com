@@ -1555,3 +1555,22 @@ Please review this proposal against the actual SF6 / DBFZ mechanics and BTA's cu
 **Suggested next step:**
 - Leo: look at Training mode and the model page and say what to change (colours, floor brightness, pillar, more detail). Pixel-art sprite sheets still need art per `Striker.md`.
 
+
+### 2026-12-01 — Claude — New Striker sprite atlas (original sheets lost)
+**Type:** Completed / Handoff
+**Commit:** this branch (`claude/zen-allen-hfe85b`), see the commit containing this entry.
+**Owner direction:** Leo said the original Striker sprite sheets were lost and asked for new ones.
+**Files / systems:** `tools/render-striker-atlas.cjs` (new), `assets/sprites/striker/striker-atlas.png` + `.json` (new), `src/characters/CharacterDefinitions.js` (Striker `spriteSheet`), `Sprites/Striker/striker-3d.html` (adds a small `window.StrikerRig` API), `tests/CharacterDefinitions.test.js`, `docs/ROADMAP.md`, `Sprites/Striker/Striker.md`.
+
+**What changed:**
+- Rendered 54 frames (one per frame index used by `DEFAULT_ANIMATIONS`) from the 3D model: orthographic side view, 4x supersample, downsampled to 96x96, posterized, 1px dark outline, shared feet baseline. One 768x672 atlas, 8 columns, facing right.
+- Striker now draws from the atlas. CPU Rival still uses the placeholder. Fighter state, hitboxes and rollback snapshots are untouched (rendering only).
+- Honest caveat: this is a procedural, rendered first pass, not hand-drawn pixel art. Frames are interpolated between model poses, so motion is rough and attack anticipation / recovery are approximate. It is meant to be good enough to play with and to be replaced by real art.
+
+**Verification:**
+- `npm test`: 262/262 passed (new test checks the atlas file exists, is 8 columns wide, and covers every clip frame index). Headless Chromium Training match: Striker drew at the right scale on the floor line, no console errors. Atlas sheet viewed.
+- Not verified: how every animation plays in motion, and whether the look suits Leo; only a single in-game frame was reviewed.
+
+**Suggested next step:**
+- Leo: play Striker and say which animations feel wrong (the 54 frames are easy to retune in `SPEC` in the tool). Next options: do the same for CPU Rival (a recolour of the model), or keep refining Striker's poses and detail.
+

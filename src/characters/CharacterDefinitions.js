@@ -57,6 +57,18 @@ function defineCharacter(definition) {
   });
 }
 
+// Rendered by tools/render-striker-atlas.cjs from Sprites/Striker/striker-3d.html.
+// Frame indices line up with DEFAULT_ANIMATIONS (54 frames, 8 columns, 96x96).
+const STRIKER_SPRITE_SHEET = Object.freeze({
+  src: "./assets/sprites/striker/striker-atlas.png",
+  frameWidth: 96,
+  frameHeight: 96,
+  columns: 8,
+  scale: 3,
+  pivotX: 0.5,
+  pivotY: 1.03
+});
+
 export const STRIKER = defineCharacter({
   id: "striker",
   name: "Striker",
@@ -66,7 +78,7 @@ export const STRIKER = defineCharacter({
   stats: Object.freeze({ moveSpeed: 300, damageMultiplier: 1 }),
   moveSet: DEFAULT_MOVE_SET,
   animations: DEFAULT_ANIMATIONS,
-  spriteSheet: PLACEHOLDER_SPRITE_SHEET
+  spriteSheet: STRIKER_SPRITE_SHEET
 });
 
 export const CPU_RIVAL = defineCharacter({

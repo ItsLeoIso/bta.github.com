@@ -65,7 +65,8 @@
 - [x] Add data-driven character profiles for Striker and CPU Rival, including per-character stats, move sets, and animation metadata.
 - [x] Add a fixed-step animation clip controller and optional sprite-atlas Canvas rendering path.
 - [x] Add registry-driven character select for Arcade / Training, including matchup preview, profile stats, keyboard and pointer controls, and selected IDs passed into Arena.
-- [ ] Replace placeholders with original pixel-art sprite sheets and authored animation frames.
+- [x] Striker sprite atlas regenerated (54 frames, 96x96, rendered from the 3D model via `tools/render-striker-atlas.cjs`) and connected to the game.
+- [ ] Replace placeholders with hand-authored pixel art: CPU Rival still uses the placeholder, and Striker's atlas is a rendered first pass that hand-drawn art can replace.
 - [x] Procedural combat sound effects (Web Audio, no asset files; M toggles mute).
 - [ ] Add music and additional sound effects (projectile launch, round end, menu).
 - [x] First procedural combat-feedback pass: hit / block / guard-break sparks, expanding impact rings, and restrained screen shake.

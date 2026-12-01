@@ -198,8 +198,8 @@ expBtn.onclick=function(){
 document.getElementById('views').appendChild(expBtn);
 
 var clock=new T.Clock();
-function step(t){
-  var k=.16,g=tgt;
+function step(t,kk){
+  var k=kk||.16,g=tgt;
   var a=g.a.slice(),f=g.f.slice(),tt=g.t.slice(),s=g.s.slice(),hy=g.hy,ly=g.ly;
   if(name==='walk'){var w=Math.sin(t*6);tt=[w*.7,-w*.7];s=[-.25-.8*Math.max(0,-w),-.25-.8*Math.max(0,w)];a=[-w*.6+.2,w*.6+.2];f=[.7,.7];hy+=Math.abs(Math.cos(t*6))*.03}
   if(name==='idle'||name==='guard'){hy+=Math.sin(t*2.2)*.012}
@@ -216,6 +216,9 @@ function step(t){
   if(lance.visible){lance.scale.y=lance.scale.z=1+Math.sin(t*14)*.08}
   shadow.position.x=0;var sc=1-Math.max(0,cur.hy)*.6;shadow.scale.set(sc,sc,sc);
 }
+// Rig API used by tools/render-striker-atlas.cjs to render exact, un-eased frames.
+window.StrikerRig={T:T,R:R,S:S,P:P,floor:floor,grid:grid,shadow:shadow,room:room,
+  set:function(g){tgt=g;name='custom';step(0,1)}};
 function loop(){step(clock.getElapsedTime());if(spin)th+=.012;place();R.render(S,cam);requestAnimationFrame(loop)}
 loop();
 })();

@@ -134,10 +134,10 @@ After approval, generate one animation sheet at a time, using the accepted refer
 ## Integration status
 
 - [ ] Reference sheet generated and approved.
-- [ ] Runtime animation sheets generated.
+- [x] Runtime atlas regenerated 2026-12-01 after the original sheets were lost: `assets/sprites/striker/striker-atlas.png` (+ `.json`), one 8-column grid of 54 frames at 96x96, rendered from the 3D model. This is a procedural first pass, not hand-drawn; it replaces nothing that exists and can be swapped for real art later.
 - [ ] PNG dimensions / alpha / grid verified.
 - [ ] Assets retrieved from the designated sprite-pickup repository.
-- [ ] Atlas metadata connected to the existing `striker` character definition.
+- [x] Atlas metadata connected to the `striker` character definition (`STRIKER_SPRITE_SHEET` in `src/characters/CharacterDefinitions.js`). To go back to the placeholder, point Striker's `spriteSheet` at `PLACEHOLDER_SPRITE_SHEET`.
 - [ ] Animation timing and baseline visually checked in-game.
 - [ ] Browser regression coverage added for sprite loading and fallback rendering.
 
@@ -145,5 +145,5 @@ After approval, generate one animation sheet at a time, using the accepted refer
 
 ## 3D reference model (not a runtime asset)
 
-`Sprites/Striker/striker-3d.html` is a procedural three.js model of Striker (opens in a browser; loads three.js r128 from cdnjs). It has every gameplay pose, a Training Room backdrop, and an **Export pose strip (PNG)** button that downloads a transparent side-view strip. Use it as a design / pose reference for the pixel-art brief above. It does not satisfy the delivery contract: the exported strip is not a runtime atlas, and the runtime atlas must stay unconnected until real sprite sheets are verified.
+`Sprites/Striker/striker-3d.html` is a procedural three.js model of Striker (opens in a browser; loads three.js r128 from cdnjs). It has every gameplay pose, a Training Room backdrop, and an **Export pose strip (PNG)** button that downloads a transparent side-view strip. Use it as a design / pose reference for the pixel-art brief above. The exported strip is only a reference. The runtime atlas is built separately with `tools/render-striker-atlas.cjs`, which needs Playwright and a three.js r128 build (e.g. `npm pack three@0.128.0`).
 
